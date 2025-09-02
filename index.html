@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Makanan - Rumah Sakit Anuntaloko Parigi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .hospital-logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #1976d2;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hospital-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .hospital-tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .patient-info {
+            background: #e3f2fd;
+            padding: 20px;
+            border-bottom: 2px solid #bbdefb;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-icon {
+            width: 35px;
+            height: 35px;
+            background: #1976d2;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .menu-section {
+            background: #fafafa;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .section-title {
+            color: #1976d2;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 12px 20px;
+            background: #e3f2fd;
+            border: 2px solid #bbdefb;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .category-tab.active {
+            background: #1976d2;
+            color: white;
+            border-color: #1976d2;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 160px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .menu-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .menu-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1976d2;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border: 2px solid #1976d2;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #1976d2;
+            color: white;
+        }
+
+        .quantity-input {
+            width: 50px;
+            height: 35px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .order-summary {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            position: sticky;
+            top: 20px;
+        }
+
+        .order-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1976d2;
+            text-align: right;
+            margin: 20px 0;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(25, 118, 210, 0.4);
+        }
+
+        .no-items {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary {
+                position: static;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="hospital-logo">
+                <i class="fas fa-hospital"></i>
+            </div>
+            <h1 class="hospital-name">Rumah Sakit Anuntaloko Parigi</h1>
+            <p class="hospital-tagline">Melayani dengan Sepenuh Hati</p>
+        </div>
+
+        <div class="patient-info">
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <strong>Nama:</strong> Ahmad Rizki
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div>
+                        <strong>Kamar:</strong> VIP 201
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <div>
+                        <strong>Dokter:</strong> dr. Maya Santoso
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <strong>Ext:</strong> 1234
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="menu-section">
+                <h2 class="section-title">
+                    <i class="fas fa-utensils"></i>
+                    Menu Makanan VIP
+                </h2>
+
+                <div class="category-tabs">
+                    <div class="category-tab active">Semua Menu</div>
+                    <div class="category-tab">Makanan Utama</div>
+                    <div class="category-tab">Minuman</div>
+                    <div class="category-tab">Snack</div>
+                </div>
+
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Menu items will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <h2 class="section-title">
+                    <i class="fas fa-receipt"></i>
+                    Ringkasan Pesanan
+                </h2>
+
+                <div class="order-items" id="orderItems">
+                    <div class="no-items">Belum ada pesanan</div>
+                </div>
+
+                <div class="order-total" id="orderTotal">
+                    Total: Rp 0
+                </div>
+
+                <button class="submit-btn" id="submitOrder">
+                    <i class="fas fa-paper-plane"></i>
+                    Kirim Pesanan ke Dapur
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        Pesanan berhasil dikirim ke dapur!
+    </div>
+
+    <script>
+        // Data menu makanan VIP
+        const menuItems = [
+            {
+                id: 1,
+                name: "Nasi Putih Organik",
+                description: "Nasi putih premium dari beras organik pilihan",
+                price: 15000,
+                category: "Makanan Utama",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e4692059-e173-426d-ab79-25e619ba206e.png"
+            },
+            {
+                id: 2,
+                name: "Ikan Bakar Jimbaran",
+                description: "Ikan segar bakar bumbu khas Bali dengan sambal matah",
+                price: 45000,
+                category: "Makanan Utama",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/23332464-f2cd-482a-9034-d47ab1701874.png"
+            },
+            {
+                id: 3,
+                name: "Sup Ayam Jahe",
+                description: "Sup ayam segar dengan jahe, jamur, dan sayuran",
+                price: 35000,
+                category: "Makanan Utama",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/60258097-2577-4752-91a7-f004c7b77698.png"
+            },
+            {
+                id: 4,
+                name: "Salad Buah Segar",
+                description: "Campuran buah-buahan segar dengan yogurt dressing",
+                price: 25000,
+                category: "Makanan Utama",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5a03b3bb-12f6-4f5f-824a-1aca59b80a68.png"
+            },
+            {
+                id: 5,
+                name: "Jus Jeruk Segar",
+                description: "Jus jeruk peras tanpa gula tambahan",
+                price: 20000,
+                category: "Minuman",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/899899c0-0321-4531-b74a-455bf7e1fc13.png"
+            },
+            {
+                id: 6,
+                name: "Es Teh Lemon",
+                description: "Es teh dengan perasan lemon segar",
+                price: 15000,
+                category: "Minuman",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3a3dbcd8-b9ff-491a-8b8d-11b580331f8b.png"
+            },
+            {
+                id: 7,
+                name: "Pudding Vanilla",
+                description: "Pudding vanilla dengan saus caramel",
+                price: 18000,
+                category: "Snack",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/def2a6f7-0394-4310-be8f-c118a283f3b7.png"
+            },
+            {
+                id: 8,
+                name: "Kue Lapis Legit",
+                description: "Kue tradisional lapis legit premium",
+                price: 22000,
+                category: "Snack",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/445383cf-3786-4cb3-b29a-37aa7fe976f7.png"
+            }
+        ];
+
+        // Variabel global
+        let cart = [];
+        const menuGrid = document.getElementById('menuGrid');
+        const orderItems = document.getElementById('orderItems');
+        const orderTotal = document.getElementById('orderTotal');
+        const submitOrder = document.getElementById('submitOrder');
+        const notification = document.getElementById('notification');
+
+        // Render menu items
+        function renderMenu() {
+            menuGrid.innerHTML = '';
+            menuItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'menu-card';
+                card.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="menu-image" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6ffd1681-fc44-41dc-b3e4-d5eb94708890.png'">
+                    <h3 class="menu-name">${item.name}</h3>
+                    <p class="menu-description">${item.description}</p>
+                    <div class="menu-footer">
+                        <div class="menu-price">Rp ${item.price.toLocaleString()}</div>
+                        <div class="quantity-control">
+                            <button class="quantity-btn" onclick="decreaseQuantity(${item.id})">-</button>
+                            <input type="number" id="qty-${item.id}" class="quantity-input" value="0" min="0" onchange="updateQuantity(${item.id}, this.value)">
+                            <button class="quantity-btn" onclick="increaseQuantity(${item.id})">+</button>
+                        </div>
+                    </div>
+                `;
+                menuGrid.appendChild(card);
+            });
+        }
+
+        // Update quantity
+        function updateQuantity(itemId, quantity) {
+            const qty = parseInt(quantity) || 0;
+            if (qty < 0) qty = 0;
+            
+            document.getElementById(`qty-${itemId}`).value = qty;
+            
+            const existingItem = cart.find(item => item.id === itemId);
+            if (existingItem) {
+                existingItem.quantity = qty;
+                if (qty === 0) {
+                    cart = cart.filter(item => item.id !== itemId);
+                }
+            } else if (qty > 0) {
+                const menuItem = menuItems.find(item => item.id === itemId);
+                cart.push({
+                    ...menuItem,
+                    quantity: qty
+                });
+            }
+            
+            updateOrderSummary();
+        }
+
+        function increaseQuantity(itemId) {
+            const input = document.getElementById(`qty-${itemId}`);
+            const currentValue = parseInt(input.value) || 0;
+            input.value = currentValue + 1;
+            updateQuantity(itemId, input.value);
+        }
+
+        function decreaseQuantity(itemId) {
+            const input = document.getElementById(`qty-${itemId}`);
+            const currentValue = parseInt(input.value) || 0;
+            if (currentValue > 0) {
+                input.value = currentValue - 1;
+                updateQuantity(itemId, input.value);
+            }
+        }
+
+        // Update order summary
+        function updateOrderSummary() {
+            if (cart.length === 0) {
+                orderItems.innerHTML = '<div class="no-items">Belum ada pesanan</div>';
+                orderTotal.textContent = 'Total: Rp 0';
+                return;
+            }
+
+            let total = 0;
+            orderItems.innerHTML = '';
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const orderItem = document.createElement('div');
+                orderItem.className = 'order-item';
+                orderItem.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong>
+                        <br>
+                        <small>${item.quantity} x Rp ${item.price.toLocaleString()}</small>
+                    </div>
+                    <div>Rp ${itemTotal.toLocaleString()}</div>
+                `;
+                orderItems.appendChild(orderItem);
+            });
+
+            orderTotal.textContent = `Total: Rp ${total.toLocaleString()}`;
+        }
+
+        // Submit order
+        submitOrder.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Silakan pilih menu terlebih dahulu');
+                return;
+            }
+
+            // Show notification
+            notification.classList.add('show');
+            
+            // Reset cart and inputs
+            cart = [];
+            menuItems.forEach(item => {
+                document.getElementById(`qty-${item.id}`).value = 0;
+            });
+            updateOrderSummary();
+
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        });
+
+        // Initialize
+        renderMenu();
+    </script>
+</body>
+</html>
